@@ -1,0 +1,37 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "bass",
+      "camelcase": "Bass",
+      "scope": "source.bass",
+      "path": ".",
+      "file-types": ["bass"],
+      "highlights": "queries/helix/highlights.scm",
+      "folds": "queries/folds.scm",
+      "indents": "queries/indents.scm",
+      "injections": "queries/injections.scm",
+      "locals": "queries/locals.scm",
+      "injection-regex": "^bass$",
+      "first-line-regex": "#!.*\\bbass$"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "Bass grammar for tree-sitter",
+    "authors": [
+      {
+        "name": "Alex Suraci",
+        "email": "suraci.alex@gmail.com"
+      },
+      {
+        "name": "Amaan Qureshi",
+        "email": "amaanq12@gmail.com"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/grammar-grove/tree-sitter-bass"
+    }
+  }
+}

@@ -1,3 +1,24 @@
+;; Namespaces
+
+(symbind
+  (symbol) @namespace
+  . (keyword))
+
+;; Variables
+
+(list (symbol) @variable)
+
+(cons (symbol) @variable)
+
+(scope (symbol) @variable)
+
+(symbind (symbol) @variable)
+
+;; Functions
+
+(list
+  . (symbol) @function)
+
 ;; Includes
 
 ((symbol) @keyword.control.import
@@ -11,11 +32,6 @@
 ; Keywords construct a symbol
 
 (keyword) @string.special.symbol
-
-;; Operators
-
-; TODO: classify
-((symbol) @operator (#match? @operator "^(&|\\*|\\+|-|<|<=|=|>|>=)$"))
 
 ;; Defining
 
@@ -52,46 +68,10 @@
 ((symbol) @keyword.control.repeat
   (#match? @keyword.control.repeat "^(each)$"))
 
-;; Special forms
+;; Operators
 
-; (-> x y z) highlights first x as var, y z as function
-(list
-  .
-  (symbol) @function.macro
-  (#eq? @function.macro "->")
-  .
-  (symbol) @variable.parameter
-  (symbol) @function)
-
-; (-> 42 x y) highlights 42 as regular number
-(list
-  .
-  (symbol) @function.macro
-  (#eq? @function.macro "->")
-  .
-  (_)
-  (symbol) @function)
-
-;; Functions
-
-(list
-  . (symbol) @function)
-
-;; Variables
-
-(list (symbol) @variable)
-
-(cons (symbol) @variable)
-
-(scope (symbol) @variable)
-
-(symbind (symbol) @variable)
-
-;; Namespaces
-
-(symbind
-  (symbol) @namespace
-  . (keyword))
+; TODO: classify
+((symbol) @operator (#match? @operator "^(&|\\*|\\+|-|<|<=|=|>|>=)$"))
 
 ;; Punctuation
 
@@ -103,6 +83,26 @@
 
 ((symbol) @punctuation.delimiter
   (#eq? @punctuation.delimiter "->"))
+
+;; Special forms
+
+; (-> x y z) highlights first x as var, y z as function
+(list
+  .
+  (symbol) @function.macro
+  .
+  (symbol) @variable.parameter
+  (symbol) @function
+  (#eq? @function.macro "->"))
+
+; (-> 42 x y) highlights 42 as regular number
+(list
+  .
+  (symbol) @function.macro
+  .
+  (_)
+  (symbol) @function
+  (#eq? @function.macro "->"))
 
 ;; Literals
 
@@ -128,4 +128,4 @@
 
 ;; Comments
 
-(comment) @comment.line @spell
+(comment) @spell @comment.line

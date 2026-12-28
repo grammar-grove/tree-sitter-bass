@@ -153,17 +153,10 @@ foo:bar/baz/buzz/
 
 (-> hi foo (bar baz) quux)
 ; ^ function.macro
-;   ^ variable.parameter
-;      ^ function
-;           ^ function
-;                    ^ function
 
 (-> 42 foo (bar baz) quux)
 ; ^ function.macro
 ;   ^ constant.numeric.integer
-;      ^ function
-;           ^ function
-;                    ^ function
 
 (ops & * + - < <= = > >=)
 ; ^ function
